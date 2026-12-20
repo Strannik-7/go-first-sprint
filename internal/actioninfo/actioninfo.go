@@ -1,9 +1,30 @@
 package actioninfo
 
+import (
+	"fmt"
+	"log"
+)
+
+// DataParser описывает объект, который умеет разбирать строку и формировать описание действия.
 type DataParser interface {
-	// TODO: добавить методы
+	Parse(datastring string) error
+	ActionInfo() (string, error)
 }
 
+// Info разбирает каждую строку набора данных и выводит описание действия.
 func Info(dataset []string, dp DataParser) {
-	// TODO: реализовать функцию
+	for _, data := range dataset {
+		if err := dp.Parse(data); err != nil {
+			log.Println(err)
+			continue
+		}
+
+		info, err := dp.ActionInfo()
+		if err != nil {
+			log.Println(err)
+			continue
+		}
+
+		fmt.Println(info)
+	}
 }
